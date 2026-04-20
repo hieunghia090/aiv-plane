@@ -22,3 +22,12 @@
 - **State Management**: MobX stores in `packages/shared-state`, reactive patterns
 - **Testing**: All features require unit tests, use existing test framework per package
 - **Components**: Build in `@plane/ui` with Storybook for isolated development
+
+
+<claude-mem-context>
+# Memory Context
+
+# [aiv-plane/aiv-plane] recent context, 2026-04-21 12:35am GMT+7
+
+No previous sessions found.
+</claude-mem-context>
