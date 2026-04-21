@@ -58,6 +58,11 @@ class InstanceEndpoint(BaseAPIView):
             EMAIL_HOST,
             ENABLE_MAGIC_LINK_LOGIN,
             ENABLE_EMAIL_PASSWORD,
+            IS_MS365_SSO_ENABLED,
+            MS365_TENANT_ID,
+            MS365_CLIENT_ID,
+            MS365_CLIENT_SECRET,
+            MS365_DISPLAY_NAME,
             SLACK_CLIENT_ID,
             POSTHOG_API_KEY,
             POSTHOG_HOST,
@@ -103,6 +108,26 @@ class InstanceEndpoint(BaseAPIView):
                     "default": os.environ.get("ENABLE_EMAIL_PASSWORD", "1"),
                 },
                 {
+                    "key": "IS_MS365_SSO_ENABLED",
+                    "default": os.environ.get("IS_MS365_SSO_ENABLED", "0"),
+                },
+                {
+                    "key": "MS365_TENANT_ID",
+                    "default": os.environ.get("MS365_TENANT_ID", ""),
+                },
+                {
+                    "key": "MS365_CLIENT_ID",
+                    "default": os.environ.get("MS365_CLIENT_ID", ""),
+                },
+                {
+                    "key": "MS365_CLIENT_SECRET",
+                    "default": os.environ.get("MS365_CLIENT_SECRET", ""),
+                },
+                {
+                    "key": "MS365_DISPLAY_NAME",
+                    "default": os.environ.get("MS365_DISPLAY_NAME", "Microsoft 365"),
+                },
+                {
                     "key": "SLACK_CLIENT_ID",
                     "default": os.environ.get("SLACK_CLIENT_ID", None),
                 },
@@ -133,11 +158,18 @@ class InstanceEndpoint(BaseAPIView):
         data["is_github_enabled"] = IS_GITHUB_ENABLED == "1"
         data["is_gitlab_enabled"] = IS_GITLAB_ENABLED == "1"
         data["is_gitea_enabled"] = IS_GITEA_ENABLED == "1"
+        data["is_ms365_sso_enabled"] = (
+            IS_MS365_SSO_ENABLED == "1"
+            and bool(MS365_TENANT_ID)
+            and bool(MS365_CLIENT_ID)
+            and bool(MS365_CLIENT_SECRET)
+        )
         data["is_magic_login_enabled"] = ENABLE_MAGIC_LINK_LOGIN == "1"
         data["is_email_password_enabled"] = ENABLE_EMAIL_PASSWORD == "1"
 
         # Github app name
         data["github_app_name"] = str(GITHUB_APP_NAME)
+        data["ms365_sso_display_name"] = str(MS365_DISPLAY_NAME or "Microsoft 365")
 
         # Slack client
         data["slack_client_id"] = SLACK_CLIENT_ID

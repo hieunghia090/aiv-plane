@@ -144,6 +144,51 @@ gitea_config_variables = [
     },
 ]
 
+ms365_config_variables = [
+    {
+        "key": "IS_MS365_SSO_ENABLED",
+        "value": os.environ.get("IS_MS365_SSO_ENABLED", "0"),
+        "category": "MS365",
+        "is_encrypted": False,
+    },
+    {
+        "key": "MS365_TENANT_ID",
+        "value": os.environ.get("MS365_TENANT_ID", ""),
+        "category": "MS365",
+        "is_encrypted": False,
+    },
+    {
+        "key": "MS365_CLIENT_ID",
+        "value": os.environ.get("MS365_CLIENT_ID", ""),
+        "category": "MS365",
+        "is_encrypted": False,
+    },
+    {
+        "key": "MS365_CLIENT_SECRET",
+        "value": os.environ.get("MS365_CLIENT_SECRET", ""),
+        "category": "MS365",
+        "is_encrypted": True,
+    },
+    {
+        "key": "MS365_SCOPES",
+        "value": os.environ.get("MS365_SCOPES", "openid profile email"),
+        "category": "MS365",
+        "is_encrypted": False,
+    },
+    {
+        "key": "MS365_DISPLAY_NAME",
+        "value": os.environ.get("MS365_DISPLAY_NAME", "Microsoft 365"),
+        "category": "MS365",
+        "is_encrypted": False,
+    },
+    {
+        "key": "ENABLE_MS365_SSO_SYNC",
+        "value": os.environ.get("ENABLE_MS365_SSO_SYNC", "0"),
+        "category": "MS365",
+        "is_encrypted": False,
+    },
+]
+
 smtp_config_variables = [
     {
         "key": "ENABLE_SMTP",
@@ -239,6 +284,7 @@ core_config_variables = [
     *github_config_variables,
     *gitlab_config_variables,
     *gitea_config_variables,
+    *ms365_config_variables,
     *smtp_config_variables,
     *llm_config_variables,
     *unsplash_config_variables,

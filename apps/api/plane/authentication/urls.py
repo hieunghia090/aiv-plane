@@ -21,6 +21,8 @@ from .views import (
     MagicGenerateEndpoint,
     MagicSignInEndpoint,
     MagicSignUpEndpoint,
+    Microsoft365SSOCallbackEndpoint,
+    Microsoft365SSOOauthInitiateEndpoint,
     SignInAuthEndpoint,
     SignOutAuthEndpoint,
     SignUpAuthEndpoint,
@@ -37,6 +39,8 @@ from .views import (
     MagicGenerateSpaceEndpoint,
     MagicSignInSpaceEndpoint,
     MagicSignUpSpaceEndpoint,
+    Microsoft365SSOCallbackSpaceEndpoint,
+    Microsoft365SSOOauthInitiateSpaceEndpoint,
     SignInAuthSpaceEndpoint,
     SignUpAuthSpaceEndpoint,
     SignOutAuthSpaceEndpoint,
@@ -140,6 +144,9 @@ urlpatterns = [
     ## Gitea Oauth
     path("gitea/", GiteaOauthInitiateEndpoint.as_view(), name="gitea-initiate"),
     path("gitea/callback/", GiteaCallbackEndpoint.as_view(), name="gitea-callback"),
+    ## Microsoft 365 SSO
+    path("ms365/", Microsoft365SSOOauthInitiateEndpoint.as_view(), name="ms365-initiate"),
+    path("ms365/callback/", Microsoft365SSOCallbackEndpoint.as_view(), name="ms365-callback"),
     path(
         "spaces/gitea/",
         GiteaOauthInitiateSpaceEndpoint.as_view(),
@@ -149,5 +156,15 @@ urlpatterns = [
         "spaces/gitea/callback/",
         GiteaCallbackSpaceEndpoint.as_view(),
         name="space-gitea-callback",
+    ),
+    path(
+        "spaces/ms365/",
+        Microsoft365SSOOauthInitiateSpaceEndpoint.as_view(),
+        name="space-ms365-initiate",
+    ),
+    path(
+        "spaces/ms365/callback/",
+        Microsoft365SSOCallbackSpaceEndpoint.as_view(),
+        name="space-ms365-callback",
     ),
 ]
