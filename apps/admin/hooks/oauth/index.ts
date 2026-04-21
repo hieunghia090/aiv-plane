@@ -19,6 +19,7 @@ export const useAuthenticationModes = (props: TGetAuthenticationModeProps): TIns
     authenticationModes["github"],
     authenticationModes["gitlab"],
     authenticationModes["gitea"],
+    authenticationModes["ms365-sso"],
   ];
 
   return availableAuthenticationModes;
